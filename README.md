@@ -2,12 +2,16 @@
 
 **Run AI-agent-built systems in production without lying to yourself.**
 
-A field-tested toolkit for **AI agent operations**: verification doctrine,
-incident analysis for **agentic workflows**, and QA tooling for AI-generated
-output (video, images, ad creatives, landing pages). Extracted from a real
-production system — an autonomous content/commerce pipeline operated with
-**Claude Code** and adversarially reviewed with a second model (**OpenAI
-Codex**) before every deploy.
+A toolkit for running systems built by AI coding agents without fooling
+yourself: a verification method, an incident book, and two QA tools.
+
+Where it comes from: a personal project I ran from July to September 2026, a
+small online product with landing pages, Meta Ads, a Mercado Pago checkout on
+Cloudflare Workers and automated emails, built and operated with **Claude
+Code** and reviewed in rounds by a second model (**OpenAI Codex**). Real
+traffic, small budget. Every incident in this repo comes from there: for
+example, 514 ad clicks with only one recorded, because a backup tracker was
+blocked by the browser while every check said it was fine.
 
 Built and maintained by **Mauro Spigolon**, AI Enablement Lead, Mendoza,
 Argentina (GMT-3). Native Spanish, fluent English.
