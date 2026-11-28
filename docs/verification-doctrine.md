@@ -63,7 +63,7 @@ Claude-built system) reads the diff cold, with:
 In our production use this gate rejected a diff the primary model considered
 ready (5 blockers, one introduced *by* the fix), and its "re-check the data
 store before deploying" instruction caught a schema-compat bug that would
-have emailed real customers five duplicates. The asymmetry is the value:
+have sent five duplicate emails to two real inboxes. The asymmetry is the value:
 **we run things; the reviewer reads things.**
 
 ## Spend safety for agent-operated accounts

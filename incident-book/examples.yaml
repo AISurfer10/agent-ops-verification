@@ -46,10 +46,12 @@ incidents:
   - id: report-fabricated-zero
     surface: "the dashboard the operator reads every morning"
     failure: >
-      The payments API returned 401 (revoked token). The report did
-      `results ?? []` and printed "0 attempts · 0 sales" — the most credible
-      and most expensive lie a dashboard can invent. Zero is indistinguishable
-      from "your business died" and triggers exactly the wrong decisions.
+      If the payments API returned 401 (revoked token), the report did
+      `results ?? []` and would print "0 attempts · 0 sales" — the most
+      credible and most expensive lie a dashboard can invent. Zero is
+      indistinguishable from "your business died" and triggers exactly the
+      wrong decisions. Found by the reviewer model reading the code, before
+      it happened.
     blindness: >
       Error handling written as "don't crash" instead of "don't lie". A report
       without its source must fail loudly; an empty result on error is not
@@ -62,8 +64,9 @@ incidents:
       A schema migration split mutable state out of an immutable record.
       Under the OLD schema, a missing state key meant "everything already
       sent"; under the NEW one, "nothing sent yet". Two legacy records +
-      the new reader = five duplicate emails to real customers, caught in a
-      pre-deploy census that a reviewer model had explicitly requested.
+      the new reader = five duplicate emails to two real inboxes (both were
+      test purchases), caught in a pre-deploy census that a reviewer model
+      had explicitly requested.
     blindness: >
       The reviewer classified the risk as "no affected input exists" — an
       inherited premise nobody re-measured at the moment it would decide
